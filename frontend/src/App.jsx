@@ -7,6 +7,9 @@ import Dashboard from "./pages/Dashboard";
 import Jobs from "./pages/Jobs";
 import Resources from "./pages/Resources";
 import Profile from "./pages/Profile";
+import Skills from "./pages/Skills";
+import Roadmap from "./pages/Roadmap";
+import CareerBot from "./pages/CareerBot";
 
 function App() {
   return (
@@ -21,6 +24,9 @@ function App() {
           <Route path="/jobs" element={<Jobs />} />
           <Route path="/resources" element={<Resources />} />
           <Route path="/profile" element={<Profile />} />
+          <Route path="/skills" element={<Skills />} />
+          <Route path="/roadmap" element={<Roadmap />} />
+          <Route path="/career-bot" element={<CareerBot />} />
         </Routes>
       </Router>
     </AuthProvider>

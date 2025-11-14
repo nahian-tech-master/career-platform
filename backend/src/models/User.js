@@ -18,7 +18,28 @@ const UserSchema = new mongoose.Schema({
   projects: [ProjectSchema],
   cvText: { type: String },
   role: { type: String, enum: ['user','admin'], default: 'user' },
-  createdAt: { type: Date, default: Date.now }
+  
+  // Part 2 Enhanced Features
+  extractedSkills: [{
+    skill: String,
+    confidence: Number,
+    source: { type: String, enum: ['CV', 'Profile', 'Manual'], default: 'Manual' },
+    verified: { type: Boolean, default: false }
+  }],
+  careerGoals: {
+    targetRole: String,
+    targetCompanies: [String],
+    timeframe: String,
+    learningHoursPerWeek: { type: Number, default: 10 }
+  },
+  cvFileData: {
+    filename: String,
+    uploadDate: Date,
+    extractionStatus: { type: String, enum: ['pending', 'completed', 'failed'], default: 'pending' }
+  },
+  
+  createdAt: { type: Date, default: Date.now },
+  updatedAt: { type: Date, default: Date.now }
 });
 
 module.exports = mongoose.model('User', UserSchema);

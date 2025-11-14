@@ -11,6 +11,11 @@ const profileRoutes = require('./routes/profile');
 const jobRoutes = require('./routes/jobs');
 const resourceRoutes = require('./routes/resources');
 const recommendRoutes = require('./routes/recommend');
+const skillExtractionRoutes = require('./routes/skillExtraction');
+const roadmapRoutes = require('./routes/roadmap');
+const careerBotRoutes = require('./routes/careerBot');
+const aiAssistantRoutes = require('./routes/aiAssistant');
+const skillGapRoutes = require('./routes/skillGaps');
 
 const app = express();
 
@@ -30,6 +35,13 @@ app.use('/api/profile', profileRoutes);
 app.use('/api/jobs', jobRoutes);
 app.use('/api/resources', resourceRoutes);
 app.use('/api/recommend', recommendRoutes);
+
+// Part 2 Routes
+app.use('/api/skills', skillExtractionRoutes);
+app.use('/api/roadmap', roadmapRoutes);
+app.use('/api/career-bot', careerBotRoutes);
+app.use('/api/ai', aiAssistantRoutes);
+app.use('/api/skill-gaps', skillGapRoutes);
 
 // Health
 app.get('/', (req, res) => res.send('SDG8 Career Backend running'));

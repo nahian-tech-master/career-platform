@@ -14,6 +14,9 @@ const Navbar = () => {
             <Link to="/dashboard">Dashboard</Link>
             <Link to="/jobs">Jobs</Link>
             <Link to="/resources">Resources</Link>
+            <Link to="/skills">Skills</Link>
+            <Link to="/roadmap">Roadmap</Link>
+            <Link to="/career-bot">CareerBot</Link>
             <Link to="/profile">Profile</Link>
             <button onClick={logout} className="ml-2">Logout</button>
           </>
