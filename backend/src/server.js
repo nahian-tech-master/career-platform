@@ -16,6 +16,7 @@ const roadmapRoutes = require('./routes/roadmap');
 const careerBotRoutes = require('./routes/careerBot');
 const aiAssistantRoutes = require('./routes/aiAssistant');
 const skillGapRoutes = require('./routes/skillGaps');
+const cvRoutes = require('./routes/cv');
 
 const app = express();
 
@@ -42,6 +43,7 @@ app.use('/api/roadmap', roadmapRoutes);
 app.use('/api/career-bot', careerBotRoutes);
 app.use('/api/ai', aiAssistantRoutes);
 app.use('/api/skill-gaps', skillGapRoutes);
+app.use('/api/cv', cvRoutes);
 
 // Health
 app.get('/', (req, res) => res.send('SDG8 Career Backend running'));

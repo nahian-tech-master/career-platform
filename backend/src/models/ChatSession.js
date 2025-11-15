@@ -23,6 +23,5 @@ const ChatSessionSchema = new mongoose.Schema({
 
 // Indexes for efficient querying
 ChatSessionSchema.index({ userId: 1, createdAt: -1 });
-ChatSessionSchema.index({ sessionId: 1 });
 
 module.exports = mongoose.model('ChatSession', ChatSessionSchema);

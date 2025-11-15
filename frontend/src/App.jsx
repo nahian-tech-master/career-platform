@@ -1,6 +1,7 @@
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import { AuthProvider } from "./context/AuthContext";
 import Navbar from "./components/Navbar";
+import Home from "./pages/Home";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
 import Dashboard from "./pages/Dashboard";
@@ -10,6 +11,7 @@ import Profile from "./pages/Profile";
 import Skills from "./pages/Skills";
 import Roadmap from "./pages/Roadmap";
 import CareerBot from "./pages/CareerBot";
+import CVAssistant from "./pages/CVAssistant";
 
 function App() {
   return (
@@ -17,7 +19,7 @@ function App() {
       <Router>
         <Navbar />
         <Routes>
-          <Route path="/" element={<Dashboard />} />
+          <Route path="/" element={<Home />} />
           <Route path="/login" element={<Login />} />
           <Route path="/register" element={<Register />} />
           <Route path="/dashboard" element={<Dashboard />} />
@@ -27,6 +29,7 @@ function App() {
           <Route path="/skills" element={<Skills />} />
           <Route path="/roadmap" element={<Roadmap />} />
           <Route path="/career-bot" element={<CareerBot />} />
+          <Route path="/cv-assistant" element={<CVAssistant />} />
         </Routes>
       </Router>
     </AuthProvider>

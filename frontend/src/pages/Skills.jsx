@@ -1,8 +1,10 @@
 import React, { useState, useContext } from 'react';
 import API from '../api/api';
 import { AuthContext } from '../context/AuthContext';
+import { usePageTitle } from '../hooks/usePageTitle';
 
 const Skills = () => {
+  usePageTitle("Skills");
   const { user } = useContext(AuthContext);
   const [loading, setLoading] = useState(false);
   const [extractedData, setExtractedData] = useState(null);

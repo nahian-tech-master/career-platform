@@ -10,7 +10,7 @@ exports.register = async (req, res) => {
   const errors = validationResult(req);
   if (!errors.isEmpty()) return res.status(400).json({ errors: errors.array() });
 
-  const { fullName, email, password, education, department, experienceLevel, preferredTrack } = req.body;
+  const { fullName, email, password, department, experienceLevel, preferredTrack, educationDetails } = req.body;
   try {
     const existing = await User.findOne({ email: email.toLowerCase() });
     if (existing) return res.status(400).json({ msg: 'Email already registered' });
@@ -22,10 +22,11 @@ exports.register = async (req, res) => {
       fullName,
       email: email.toLowerCase(),
       passwordHash,
-      education,
       department,
       experienceLevel,
-      preferredTrack
+      preferredTrack,
+      educationDetails: educationDetails || {},
+      education: educationDetails?.degree || '' // Store degree as simple string for backward compatibility
     });
     await user.save();
 
@@ -33,7 +34,7 @@ exports.register = async (req, res) => {
     res.json({ token, user: { id: user._id, fullName: user.fullName, email: user.email, role: user.role }});
   } catch (err) {
     console.error(err);
-    res.status(500).json({ msg: 'Server error' });
+    res.status(500).json({ msg: 'Server error', error: err.message });
   }
 };
 

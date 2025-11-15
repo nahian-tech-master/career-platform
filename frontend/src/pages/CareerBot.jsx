@@ -1,8 +1,10 @@
 import React, { useState, useEffect, useContext, useRef } from 'react';
 import API from '../api/api';
 import { AuthContext } from '../context/AuthContext';
+import { usePageTitle } from '../hooks/usePageTitle';
 
 const CareerBot = () => {
+  usePageTitle("CareerBot");
   const { user } = useContext(AuthContext);
   const [messages, setMessages] = useState([]);
   const [inputMessage, setInputMessage] = useState('');

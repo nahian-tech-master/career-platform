@@ -1,9 +1,11 @@
 import { useEffect, useState } from "react";
 import API from "../api/api";
+import { usePageTitle } from "../hooks/usePageTitle";
 import ResourceCard from "../components/ResourceCard";
 import ErrorBoundary from "../components/ErrorBoundary";
 
 const Resources = () => {
+  usePageTitle("Resources");
   const [allResources, setAllResources] = useState([]);
   const [filteredResources, setFilteredResources] = useState([]);
   const [loading, setLoading] = useState(true);

@@ -1,9 +1,11 @@
 import { useEffect, useState } from "react";
 import API from "../api/api";
+import { usePageTitle } from "../hooks/usePageTitle";
 import JobCard from "../components/JobCard";
 import ErrorBoundary from "../components/ErrorBoundary";
 
 const Jobs = () => {
+  usePageTitle("Jobs");
   const [allJobs, setAllJobs] = useState([]);
   const [filteredJobs, setFilteredJobs] = useState([]);
   const [loading, setLoading] = useState(true);

@@ -1,8 +1,10 @@
 import React, { useState, useEffect, useContext } from 'react';
 import API from '../api/api';
 import { AuthContext } from '../context/AuthContext';
+import { usePageTitle } from '../hooks/usePageTitle';
 
 const Roadmap = () => {
+  usePageTitle("Roadmap");
   const { user } = useContext(AuthContext);
   const [roadmaps, setRoadmaps] = useState([]);
   const [activeRoadmap, setActiveRoadmap] = useState(null);
